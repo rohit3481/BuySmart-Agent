@@ -2,10 +2,6 @@
 
 [![Streamlit Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://buysmart-agent.streamlit.app/)
 
-![Python](https://img.shields.io/badge/Python-3.11-blue)
-![LangGraph](https://img.shields.io/badge/LangGraph-Agentic%20AI-green)
-![Groq](https://img.shields.io/badge/Groq-GPT--OSS--120B-orange)
-![SerpAPI](https://img.shields.io/badge/SerpAPI-Product%20Search-blue)
 
 ## Project Overview
 
