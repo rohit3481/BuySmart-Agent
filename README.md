@@ -1,78 +1,76 @@
-# BuySmart Agent — Intelligent Agentic AI Shopping Assistant
+# 🛒 BuySmart Agent — Intelligent Agentic AI Shopping Assistant
 
-[![Streamlit Demo](https://img.shields.io/badge/Streamlit-Demo-FF4B4B?logo=streamlit&logoColor=white)](http://localhost:8501)
+[![Streamlit Live Demo](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?logo=streamlit&logoColor=white)](https://buysmart-agent.streamlit.app/)
+
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agentic%20AI-green)
+![Groq](https://img.shields.io/badge/Groq-GPT--OSS--120B-orange)
+![SerpAPI](https://img.shields.io/badge/SerpAPI-Product%20Search-blue)
 
 ## Project Overview
 
-BuySmart Agent is an intelligent, explainable Agentic AI shopping assistant that helps users discover, evaluate and compare products based on their budget, requirements and personal preferences.
+BuySmart Agent is an intelligent Agentic AI shopping assistant that helps users discover, evaluate and compare products based on their budget, technical requirements and personal preferences.
 
-The system integrates stateful LangGraph orchestration, real-time product retrieval, adaptive query rewriting, preference-aware recommendation scoring, evidence-based pricing analysis and conversational memory.
+The system integrates LangGraph-based workflow orchestration, live product retrieval, adaptive query rewriting, deterministic recommendation scoring, statistical pricing analysis and conversational memory.
 
-Unlike traditional shopping search systems, BuySmart Agent combines LLM-based reasoning with deterministic engineering logic to provide personalized, transparent and context-aware product recommendations.
+It combines LLM-based reasoning with deterministic Python logic to deliver personalized, transparent and evidence-aware product recommendations.
 
-## Problem Statement
+## 🚀 Live Demo
 
-Online shopping platforms often present numerous product listings, making it difficult for users to:
+[Try BuySmart Agent](https://buysmart-agent.streamlit.app/)
 
-- Identify products that satisfy their requirements.
-- Compare products across different sellers.
-- Recognize potentially misleading prices and discounts.
-- Evaluate product quality within a fixed budget.
-- Understand why one product is recommended over another.
+---
 
-BuySmart Agent addresses these challenges through an intelligent, adaptive and explainable product recommendation workflow.
+## 🎯 Why This Project?
 
-## Key Features
+Traditional online shopping platforms provide numerous product listings, leaving users responsible for comparing specifications, evaluating prices and identifying suitable products.
 
-- **Stateful Agentic Workflow:** Implements a LangGraph-based architecture with 10 registered workflow nodes, conditional routing and iterative execution.
+BuySmart Agent addresses these challenges by:
 
-- **Intelligent Requirement Extraction:** Extracts product categories, budget constraints, technical specifications and user preferences from natural-language queries.
+- Understanding natural-language shopping requirements.
+- Finding relevant products within a specified budget.
+- Identifying potentially misleading prices and discounts.
+- Ranking products according to individual preferences.
+- Explaining why a particular product is recommended.
+- Supporting contextual product comparisons and follow-up questions.
 
-- **Real-Time Product Retrieval:** Integrates SerpAPI Google Shopping to retrieve current product listings, prices, ratings, reviews and seller information.
+The objective is to help users make informed purchasing decisions rather than simply recommending the cheapest available product.
 
-- **Adaptive Search:** Automatically rewrites search queries and retrieves additional candidates when initial search results are insufficient, with a maximum of two retries.
+## ✨ Key Features
 
-- **Strict Budget Enforcement:** Applies deterministic budget filtering and rejects irrelevant products, accessories and implausible listings.
+- **Agentic Workflow:** Stateful LangGraph orchestration with 10 workflow nodes, conditional routing and iterative execution.
 
-- **Dynamic Recommendation Scoring:** Supports Balanced, Budget Focused, Performance Focused and Quality Focused scoring profiles.
+- **Intelligent Requirement Extraction:** Extracts product categories, budget, specifications and preferences from natural-language queries.
 
-- **Pricing Intelligence:** Uses statistical price analysis, peer comparison and evidence-adjusted trust scores to identify potentially misleading listings.
+- **Live Product Search:** Retrieves up to 10 product listings per search using SerpAPI Google Shopping.
 
-- **Conversational Product Memory:** Maintains previously retrieved products and supports contextual follow-up questions and product comparisons.
+- **Adaptive Retrieval:** Automatically rewrites search queries when insufficient eligible products are found, with a maximum of two retries.
 
-- **External Specification Retrieval:** Retrieves missing product specifications through Google Search and caches evidence to reduce repeated API calls.
+- **Strict Budget Enforcement:** Filters over-budget products, irrelevant listings, accessories and implausibly priced products.
 
-- **Explainable Recommendations:** Provides transparent recommendation scores, scoring weights, pricing risk indicators and missing specification warnings.
+- **Dynamic Recommendation Scoring:** Adjusts ranking weights according to budget, performance, quality and balanced shopping preferences.
 
-- **LLM Observability:** Tracks token consumption, API calls, execution latency, search attempts and estimated inference costs.
+- **Pricing Intelligence:** Uses statistical price comparison and evidence-adjusted trust scores to identify potentially misleading listings.
 
-- **Interactive Dashboard:** Streamlit-based conversational interface with product recommendations, comparison features and performance monitoring.
+- **Conversational Memory:** Maintains product context and supports multi-turn conversations and contextual comparisons.
 
-## Technology Stack
+- **Specification Evidence Retrieval:** Retrieves missing technical specifications through Google Search and caches evidence for subsequent questions.
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python 3.11 |
-| Agentic AI Framework | LangGraph |
-| LLM Framework | LangChain Core |
-| Large Language Model | GPT-OSS 120B |
-| LLM Inference | Groq |
-| Product Retrieval | SerpAPI Google Shopping |
-| Specification Retrieval | SerpAPI Google Search |
-| Structured Output Validation | Pydantic |
-| Statistical Analysis | Python, Jaccard Similarity, MAD |
-| Conversational Memory | Graph State and Streamlit Session State |
-| User Interface | Streamlit |
-| Environment Management | python-dotenv |
-| Testing | Python Assertions / Pytest |
+- **Explainable Recommendations:** Displays recommendation scores, component-level calculations, pricing warnings and alternative products.
 
-## System Architecture
+- **LLM Observability:** Monitors token consumption, API calls, execution latency and estimated inference costs.
+
+- **Interactive Dashboard:** Streamlit-based conversational interface with recommendation cards and performance monitoring.
+
+---
+
+## 🔄 System Architecture
 
 ```mermaid
 flowchart TD
     A[User Query] --> B[Classify Message Type]
 
-    B -->|Chitchat| Z[Return Response]
+    B -->|Casual Conversation| Z[Return Response]
     B -->|Shopping Request| C[Classify Intent]
 
     C -->|Follow-up| D[Answer Follow-up]
@@ -83,206 +81,152 @@ flowchart TD
     F --> G[Initialize Search]
     G --> H[Search Products using SerpAPI]
 
-    H --> I[Validate Deals]
-    I --> J{Sufficient Eligible Products or Retry Limit?}
+    H --> I[Validate Products]
+    I --> J{Sufficient Products or Retry Limit?}
 
     J -->|No| K[Rewrite Search Query]
     K --> H
 
-    J -->|Yes or Search Error| L[Price Validity Analysis]
-    L --> M[Synthesize and Rank Recommendations]
-    M --> N[Streamlit Recommendation Interface]
+    J -->|Yes or Search Error| L[Pricing Risk Analysis]
+    L --> M[Recommendation Scoring and Ranking]
+    M --> N[Streamlit Interface]
     N --> Z
 ```
 
-The architecture combines sequential, conditional and iterative workflows to support intelligent product discovery and contextual conversations.
+The architecture combines sequential, conditional and iterative workflows. Shared graph state maintains user requirements, retrieved products, search history and conversational context throughout execution.
 
-Clarification handling is managed through the application interface, while observability is integrated across workflow nodes and external API calls.
+Clarification handling is managed through the application interface.
 
-## LangGraph Workflow
+## 🧠 LangGraph Workflow
 
-The application uses 10 registered workflow nodes, each responsible for a specific stage of the recommendation process.
+The system consists of 10 registered workflow nodes.
 
-| Workflow Node | Responsibility |
+| Node | Responsibility |
 |---|---|
 | `classify_message_type` | Distinguishes shopping requests from casual conversation |
-| `classify_intent` | Identifies new searches and contextual follow-up requests |
+| `classify_intent` | Identifies new searches and follow-up questions |
 | `answer_followup` | Answers questions using product memory and external evidence |
-| `parse_query` | Extracts requirements, constraints and scoring preferences |
-| `initialize_search` | Initializes and resets search-specific state |
+| `parse_query` | Extracts product requirements, budget and preferences |
+| `initialize_search` | Initializes search-specific state |
 | `search_products` | Retrieves and aggregates product listings |
-| `validate_deals` | Applies budget, category and requirement validation |
-| `rewrite_query` | Generates alternative queries when retrieval is insufficient |
-| `price_validity` | Evaluates pricing risk and evidence-adjusted trust |
-| `synthesize` | Calculates recommendation scores, ranks products and generates explanations |
+| `validate_deals` | Validates budget, category and product requirements |
+| `rewrite_query` | Generates alternative search queries |
+| `price_validity` | Evaluates pricing risk and evidence confidence |
+| `synthesize` | Calculates scores, ranks products and generates explanations |
 
-## Technical Highlights
+---
 
-### 1. Stateful Agentic Orchestration
+## ⚙️ Technical Highlights
 
-Uses LangGraph to manage application execution through shared state, workflow nodes, edges and conditional routing.
+### 1. Dynamic Requirement Extraction
 
-The graph maintains:
+The system converts natural-language shopping requests into structured product requirements.
 
-- User requirements and budget constraints.
-- Product categories and specifications.
-- Retrieved and validated product listings.
-- Search queries and retry counts.
-- Recommendation scores and pricing evidence.
-- Conversational context.
+It distinguishes between mandatory constraints and soft preferences, allowing users to specify:
 
-This architecture enables controlled execution, contextual decision-making and bounded iterative search.
+- Product category
+- Maximum budget
+- Intended use case
+- Technical specifications
+- Performance and quality preferences
 
-### 2. Intelligent Requirement Extraction
+Category-specific clarification questions are presented when additional information is required.
 
-Uses structured LLM outputs to convert natural-language shopping requests into actionable product requirements.
+### 2. Adaptive Product Retrieval
 
-The system distinguishes between:
+When the initial search returns insufficient eligible products, the agent rewrites the search query and retrieves additional candidates.
 
-- Mandatory requirements.
-- Maximum budget constraints.
-- Technical specifications.
-- Soft preferences.
-- Recommendation priorities.
-
-Category-specific clarification questions are used when additional information is required.
-
-Deterministic budget filtering is performed before LLM-based product validation to improve numerical consistency and avoid unnecessary processing.
-
-### 3. Adaptive Product Retrieval
-
-Integrates SerpAPI Google Shopping to retrieve up to 10 product listings per search.
-
-When insufficient eligible products are found, the workflow automatically generates alternative search queries while preserving the original user requirements.
-
-The adaptive retrieval mechanism includes:
+The retrieval mechanism includes:
 
 - Specification-oriented query rewriting.
 - Product-family-oriented query rewriting.
 - Jaccard similarity-based duplicate query detection.
 - Deterministic fallback queries.
-- Aggregation of unique product listings.
+- Product aggregation and deduplication.
 - A maximum of two adaptive retries.
 
-Jaccard similarity is calculated using normalized query tokens.
+Jaccard similarity is used to prevent repetitive search queries.
 
 ```text
-J(A, B) = |A intersection B| / |A union B|
+J(A, B) = |A ∩ B| / |A ∪ B|
 ```
 
-A similarity threshold of 0.80 is used to identify nearly identical LLM-generated search queries.
+A similarity threshold of 0.80 identifies nearly identical generated queries.
 
-This mechanism improves retrieval diversity while preventing unnecessary search loops and excessive API usage.
+The workflow improves retrieval diversity while preserving the user's original requirements and budget constraints.
 
-### 4. Product Validation and Price Guardrails
+### 3. Product Validation and Price Guardrails
 
-Combines deterministic validation with LLM-based semantic relevance assessment.
+The validation layer combines deterministic filtering with LLM-based semantic relevance assessment.
 
-The validation layer performs:
+Products are evaluated using:
 
-- Strict maximum budget enforcement.
-- Product category verification.
-- Irrelevant product and accessory filtering.
-- Category-specific minimum plausible price checks.
-- Potential partial-payment listing detection.
-- Mandatory requirement validation.
-- Missing specification identification.
+- Maximum budget constraints.
+- Product category and relevance.
+- Mandatory requirements.
+- Category-specific price plausibility thresholds.
+- Potential partial-payment listings.
+- Missing or unverifiable specifications.
 
-Products exceeding the user's maximum budget are excluded regardless of their recommendation scores.
+Products exceeding the maximum budget are excluded regardless of their recommendation scores.
 
-Price plausibility thresholds are configurable heuristics rather than independently verified market prices.
+Price plausibility thresholds are configurable heuristics rather than verified market prices.
 
-### 5. Hybrid Recommendation Scoring
+### 4. Hybrid Recommendation Scoring
 
 The recommendation engine combines deterministic requirement matching with LLM-based semantic relevance.
 
 ```text
-Hybrid Match Score =
-    0.70 × Requirement Match
-  + 0.30 × Semantic Relevance
+Hybrid Match = 0.70 × Requirement Match
+             + 0.30 × Semantic Relevance
 ```
 
-The final recommendation score is calculated deterministically in Python using five normalized scoring components:
+The final recommendation score is calculated in Python using five normalized components:
 
-- Hybrid Match Score
+- Hybrid Match
 - Product Rating
 - Review Count
 - Price Value
 - Pricing Trust
 
-This separation allows the LLM to handle natural-language reasoning while Python ensures consistent numerical calculations and ranking.
+### 5. Dynamic Preference-Aware Ranking
 
-### 6. Dynamic Preference-Aware Ranking
+The system adjusts recommendation weights according to the user's shopping priorities.
 
-The recommendation engine dynamically adjusts scoring weights according to the user's shopping priorities.
-
-| Scoring Component | Balanced | Budget Focused | Performance Focused | Quality Focused |
+| Component | Balanced | Budget | Performance | Quality |
 |---|---:|---:|---:|---:|
 | Hybrid Match | 40% | 30% | 60% | 35% |
 | Product Rating | 15% | 10% | 10% | 25% |
 | Review Count | 10% | 5% | 5% | 10% |
 | Price Value | 20% | 40% | 15% | 10% |
 | Pricing Trust | 15% | 15% | 10% | 20% |
-| Total | 100% | 100% | 100% | 100% |
+| **Total** | **100%** | **100%** | **100%** | **100%** |
 
-The final recommendation score is calculated as:
-
-```text
-Final Score =
-    (W1 × Hybrid Match)
-  + (W2 × Rating Score)
-  + (W3 × Review Score)
-  + (W4 × Price Value)
-  + (W5 × Pricing Trust)
-```
-
-Where the scoring weights depend on the selected recommendation profile.
-
-#### Rating Score
+The final recommendation score is the weighted sum of these components.
 
 ```text
-Rating Score = (Product Rating / 5) × 100
+Final Score = Σ (Component Score × Assigned Weight)
 ```
 
-#### Review Score
+Product ratings are normalized to a 0–100 scale, review counts use logarithmic normalization, and price value is calculated relative to comparable product prices.
 
-Logarithmic normalization prevents products with extremely large review counts from dominating the recommendation ranking.
+The system presents one top recommendation and up to three alternatives.
 
-```text
-Review Score = min(100, 25 × log10(Reviews + 1))
-```
+### 6. Evidence-Aware Pricing Intelligence
 
-#### Price Value Score
+The pricing engine evaluates unusual product prices using statistical analysis and available product evidence.
 
-Evaluates the current product price relative to comparable product listings.
-
-```text
-Price Value = clamp(
-    150 - 100 × Current Price / Peer Median,
-    0,
-    100
-)
-```
-
-A neutral score of 50 is assigned when comparable pricing information is unavailable.
-
-### 7. Evidence-Aware Pricing Intelligence
-
-The pricing intelligence module evaluates potentially misleading prices using statistical analysis and available product evidence.
-
-The system incorporates:
+It incorporates:
 
 - Jaccard similarity-based product peer grouping.
 - Median-based price comparison.
 - Median Absolute Deviation (MAD).
 - Modified Z-score-based anomaly detection.
-- Excessive claimed discount detection.
+- Excessive claimed discounts.
 - Suspicious original-price ratios.
 - Product rating and review-based risk indicators.
 
-The Modified Z-score helps identify unusual prices while reducing sensitivity to extreme values.
-
-Pricing trust is adjusted according to the amount of available evidence.
+Pricing trust is adjusted according to available evidence.
 
 ```text
 Adjusted Trust = 50 + C × (50 - Risk)
@@ -290,112 +234,85 @@ Adjusted Trust = 50 + C × (50 - Risk)
 
 Where:
 
-- C represents evidence confidence between 0 and 1.
-- Risk represents the calculated pricing risk score.
+- `C` represents evidence confidence between 0 and 1.
+- `Risk` represents the calculated pricing risk score.
 - Adjusted Trust is bounded between 0 and 100.
 
 When comparable pricing evidence is unavailable, pricing trust cannot exceed the neutral score of 50.
 
-Pricing risk and evidence confidence are heuristic advisory indicators, not calibrated probabilities or proof of seller reliability.
+Pricing risk is an advisory indicator, not proof of fraud or seller reliability.
 
-### 8. Conversational Product Intelligence
+### 7. Conversational Product Memory
 
-Maintains previously retrieved products in session memory to support contextual conversations and multi-turn product comparisons.
+The application maintains previously retrieved products and conversation context within the current session.
 
-Users can ask follow-up questions without repeating their original requirements.
+This enables users to ask follow-up questions without repeating their original requirements.
 
-For example:
+When technical specifications are unavailable, the system retrieves additional evidence through Google Search and provides source links when available.
 
-- Which of these products is cheaper?
-- Compare the top recommendation and first alternative.
-- Which smartphone has better battery life?
-- Compare their processors and storage.
-- Why is this product ranked higher?
+Specification evidence is cached to reduce repeated external searches and improve follow-up response latency.
 
-The workflow identifies contextual product references and uses available product information to generate relevant responses.
+### 8. Explainable Recommendations
 
-### 9. External Evidence Retrieval and Caching
+Each recommendation provides available information such as:
 
-When required technical specifications are missing from retrieved shopping listings, the system performs additional Google Search requests.
-
-The retrieved specification evidence is used to support product comparisons and contextual answers.
-
-The system also caches specification evidence to:
-
-- Avoid repeated external searches.
-- Reduce unnecessary API calls.
-- Improve follow-up response latency.
-- Maintain consistency across repeated comparisons.
-
-Source links are provided when available.
-
-Unverified specifications are explicitly identified instead of being presented as confirmed information.
-
-### 10. Explainable Product Recommendations
-
-The application provides one top recommendation and up to three alternatives.
-
-Each recommendation includes available information such as:
-
-- Product name and price.
-- Seller information.
-- Product rating and review count.
+- Product name, price and seller.
+- Product ratings and reviews.
 - Overall recommendation score.
 - Component-level scoring breakdown.
+- Dynamic scoring weights.
 - Pricing risk and evidence confidence.
 - Requirement matching information.
 - Missing specification warnings.
-- Natural-language recommendation explanations.
+- Natural-language explanations.
 
-Dynamic scoring weight visualization helps users understand how their preferences influence the final ranking.
+The numerical ranking is calculated deterministically in Python, while the LLM explains the recommendations using available product evidence.
 
-Duplicate product filtering improves recommendation diversity.
+### 9. LLM Observability
 
-### 11. LLM Observability and Performance Monitoring
+A custom usage tracking system monitors application execution and resource consumption.
 
-A custom usage tracking system monitors LLM interactions, external API usage and workflow execution.
+The observability dashboard tracks:
 
-The observability dashboard records:
+- Input, output and total tokens.
+- Successful and failed LLM calls.
+- SerpAPI search attempts.
+- Individual workflow node latency.
+- End-to-end response latency.
+- Estimated LLM inference cost.
+- Session-level usage statistics.
 
-| Metric | Description |
+This provides visibility into workflow efficiency, resource utilization and performance bottlenecks.
+
+---
+
+## 🛠️ Technology Stack
+
+| Component | Technology |
 |---|---|
-| Input Tokens | Tokens provided to the LLM |
-| Output Tokens | Tokens generated by the LLM |
-| Total Tokens | Combined input and output tokens |
-| LLM Calls | Total model invocation count |
-| Successful Calls | Successfully completed model requests |
-| Failed Calls | Failed model requests |
-| Search Attempts | Number of SerpAPI requests |
-| Node Latency | Execution time of individual workflow nodes |
-| End-to-End Latency | Total response generation time |
-| Estimated LLM Cost | Estimated inference cost based on configured pricing |
-| Session Statistics | Aggregated usage across the current session |
+| Programming Language | Python 3.11 |
+| Agentic AI Framework | LangGraph |
+| LLM Framework | LangChain Core |
+| Large Language Model | GPT-OSS 120B |
+| LLM Inference | Groq |
+| Product Retrieval | SerpAPI Google Shopping |
+| Specification Retrieval | SerpAPI Google Search |
+| Structured Output | Pydantic |
+| Statistical Analysis | Jaccard Similarity, Median, MAD, Modified Z-score |
+| Conversational Memory | Graph State, Session State |
+| User Interface | Streamlit |
+| Deployment | Streamlit Community Cloud |
+| Testing | Python Assertions / Pytest |
 
-This monitoring layer helps identify performance bottlenecks, understand resource consumption and evaluate the efficiency of the agentic workflow.
+---
 
-## Application Screenshots
-
-### Conversational Interface
-
-![BuySmart Agent Home](screenshots/01-home.png)
-
-### Intelligent Product Recommendations
-
-![Product Recommendations](screenshots/02-recommendations.png)
-
-### LLM Observability and Performance Monitoring
-
-![Performance Dashboard](screenshots/03-observability.png)
-
-## Performance Evaluation
+## 📊 Performance Evaluation
 
 The following results were observed during local prototype testing.
 
 ### Product Search Benchmark
 
-Test query:
-
-> Suggest a smartphone under ₹20,000.
+Test query: **Suggest a smartphone under ₹20,000.**
 
 | Evaluation Metric | Observed Result |
 |---|---:|
@@ -411,45 +328,50 @@ Test query:
 | Validated Listings | 9 |
 | Distinct Product Titles | 8 |
 
-### Retrieval Enhancement
+### Retrieval and Workflow Optimization
 
 | Evaluation Metric | Observed Result |
 |---|---:|
-| Initial Candidate Processing Limit | 5 listings |
-| Enhanced Candidate Processing Limit | 10 listings |
+| Initial Candidate Processing Limit | 5 |
+| Enhanced Candidate Processing Limit | 10 |
 | Increase in Candidate Processing Capacity | 100% |
 | Maximum Adaptive Retries | 2 |
-| Maximum Search Attempts per Product Search | 3 |
-
-The enhanced retrieval workflow demonstrated processing of 10 product candidates using a single SerpAPI request.
-
-Adaptive query rewriting was introduced to improve retrieval diversity when initial search results were insufficient.
+| Registered LangGraph Nodes | 10 |
+| Dynamic Scoring Profiles | 4 |
+| Price Guardrail Tests | 11/11 Passed |
 
 ### Specification Evidence Caching
 
-| Evaluation Metric | Without Cached Evidence | With Cached Evidence |
+| Metric | Without Cache | With Cache |
 |---|---:|---:|
-| External Specification Search Attempts | 2 | 0 |
+| External Specification Searches | 2 | 0 |
 | Follow-up Node Latency | 9.38 seconds | 3.67 seconds |
 
-The repeated product comparison test demonstrated:
+The repeated comparison test demonstrated approximately **60.9% reduction in follow-up node latency** and eliminated additional specification search requests through cached evidence.
 
-- Approximately 60.9% reduction in follow-up node latency.
-- Elimination of additional specification search requests when cached evidence was available.
+The price guardrail tests also successfully rejected implausibly low-priced gaming laptop listings and returned no eligible products for an unrealistic ₹5,000 new gaming laptop request.
 
-### Price Guardrail Testing
+Results are based on individual prototype tests and do not represent production-level accuracy or average performance guarantees. Estimated inference costs are based on configured model pricing rather than actual billing.
 
-| Evaluation Metric | Observed Result |
-|---|---|
-| Deterministic Price Plausibility Tests | 11/11 Passed |
-| Implausibly Low-Priced Gaming Laptops | Rejected |
-| Unrealistic ₹5,000 New Gaming Laptop Request | No Eligible Products Returned |
+---
 
-These results are based on individual controlled prototype tests and do not represent production-level accuracy or average performance guarantees.
+## 📸 Application Screenshots
 
-Estimated LLM inference costs are calculated using configured model pricing rates and do not represent actual billing or total application operating costs.
+### Conversational Interface
 
-## Project Structure
+![BuySmart Agent Home](screenshots/01-home.png)
+
+### Intelligent Product Recommendations
+
+![Product Recommendations](screenshots/02-recommendations.png)
+
+### LLM Observability Dashboard
+
+![Performance Dashboard](screenshots/03-observability.png)
+
+---
+
+## 🏗️ Project Structure
 
 ```text
 BuySmart-Agent/
@@ -458,8 +380,6 @@ BuySmart-Agent/
 ├── README.md
 ├── requirements.txt
 ├── setup.py
-├── .env.example
-├── .gitignore
 ├── test_price_guardrail.py
 │
 ├── screenshots/
@@ -502,160 +422,96 @@ BuySmart-Agent/
     └── styles.py
 ```
 
-## Installation and Setup
-
-### Prerequisites
-
-- Python 3.11
-- Git
-- Groq API Key
-- SerpAPI API Key
-
-### 1. Clone the Repository
-
-Clone the repository using the GitHub repository URL and navigate to the project directory.
-
-```bash
-cd BuySmart-Agent
-```
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate the virtual environment.
-
-**Windows PowerShell:**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env` file in the project root using `.env.example` as a template.
-
-```env
-GROQ_API_KEY=YOUR_GROQ_API_KEY
-SERPAPI_API_KEY=YOUR_SERPAPI_API_KEY
-```
-
-API keys can be obtained from:
-
-- [Groq Console](https://console.groq.com/)
-- [SerpAPI](https://serpapi.com/)
-
-Ensure that the `.env` file is excluded from version control.
-
-### 5. Run the Application
-
-```bash
-python -m streamlit run app.py
-```
-
-Open the application in your browser:
-
-[http://localhost:8501](http://localhost:8501)
-
-## Example Queries
+## 💬 Example Queries
 
 ### Product Discovery
 
-- Suggest a smartphone under ₹20,000.
-- Recommend a gaming laptop under ₹60,000.
-- Find a smartphone under ₹15,000 with good battery life.
-- Suggest an affordable laptop for programming.
-- Recommend a performance-focused smartphone within my budget.
+```text
+Suggest a smartphone under ₹20,000.
 
-### Contextual Follow-up Questions
+Recommend a gaming laptop under ₹60,000.
 
-- Which of these products is cheaper?
-- Compare the top recommendation and first alternative.
-- Which smartphone has better battery life?
-- Compare their processors and storage.
-- Why is this product recommended over the others?
+Find a smartphone under ₹15,000 with good battery life.
+
+Suggest an affordable laptop for programming.
+```
+
+### Contextual Product Comparison
+
+```text
+Which of these products is cheaper?
+
+Compare the top recommendation and first alternative.
+
+Which smartphone has better battery life?
+
+Compare their processors and storage.
+
+Why is this product recommended over the others?
+```
 
 ### Casual Conversation
 
-- Hello, what can you do?
-- How can you help me with shopping?
-- Thank you.
+```text
+Hello, what can you do?
 
-## Testing
+How can you help me with shopping?
 
-Run the deterministic price guardrail tests:
+Thank you.
+```
+
+---
+
+## 🧩 Design Philosophy
+
+### LLM Reasoning + Deterministic Engineering
+
+The application separates language understanding from numerical decision-making.
+
+```text
+LLM
+├── Understand natural-language queries
+├── Classify messages and shopping intent
+├── Extract product requirements
+├── Evaluate semantic relevance
+├── Rewrite unsuccessful search queries
+└── Generate contextual explanations
+
+Python
+├── Enforce budget constraints
+├── Validate product price plausibility
+├── Calculate query similarity
+├── Control adaptive search retries
+├── Calculate statistical pricing risk
+├── Calculate recommendation scores
+├── Rank and deduplicate products
+└── Track usage and execution metrics
+```
+
+This hybrid approach improves numerical consistency, transparency and control while maintaining the flexibility of LLM-based reasoning.
+
+## 🧪 Testing
+
+Deterministic price guardrail tests can be executed using:
 
 ```bash
 python test_price_guardrail.py
 ```
 
-Functional testing also covers:
+Functional testing covers budget enforcement, adaptive retrieval, preference-aware ranking, conversational memory, specification caching, duplicate filtering and observability.
 
-- Budget constraint enforcement.
-- Product category and relevance validation.
-- Conditional workflow routing.
-- Adaptive search and query diversification.
-- Preference-aware recommendation scoring.
-- Conversational product memory.
-- External specification evidence retrieval.
-- Specification evidence caching.
-- Duplicate product filtering.
-- Token consumption and latency monitoring.
+## 📌 Applications
 
-## Design Philosophy
+- Personalized shopping assistance
+- Intelligent e-commerce product discovery
+- Budget-aware recommendation systems
+- Conversational product comparison
+- Consumer pricing intelligence
+- Explainable AI recommendation systems
 
-BuySmart Agent combines LLM-based intelligence with deterministic engineering logic to create a controlled, transparent and explainable agentic AI application.
+---
 
-### LLM-Based Responsibilities
-
-- Natural-language understanding.
-- Product requirement extraction.
-- Conversation and intent classification.
-- Semantic relevance assessment.
-- Adaptive search query rewriting.
-- Contextual question answering.
-- Natural-language recommendation explanations.
-
-### Deterministic Python Responsibilities
-
-- Budget constraint enforcement.
-- Price plausibility validation.
-- Query similarity calculations.
-- Search retry limit enforcement.
-- Statistical pricing risk analysis.
-- Recommendation score calculations.
-- Product ranking and duplicate filtering.
-- Usage tracking and performance monitoring.
-
-This hybrid architecture reduces dependence on LLM-generated numerical decisions while maintaining flexibility in natural-language understanding and reasoning.
-
-## Applications
-
-- Personalized e-commerce product discovery.
-- Budget-aware shopping assistance.
-- Intelligent product comparison.
-- Consumer pricing intelligence.
-- Explainable recommendation systems.
-- Conversational commerce.
-- Agentic AI workflow development.
-- LLM performance and cost monitoring.
-
-## Developer
+## 👨‍💻 Developer
 
 **Rohit Singh**
 
