@@ -47,3 +47,7 @@ desktop.ini
 # Test coverage
 .coverage
 htmlcov/
+
+# Legacy documentation
+/docs/
+/images/
